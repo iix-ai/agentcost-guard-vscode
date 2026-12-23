@@ -1,0 +1,77 @@
+{
+  "name": "agentcost-guard",
+  "displayName": "AgentCost Guard — AI Budget Firewall & Secret Leak Blocker",
+  "description": "Real-time in-editor API secret leak detector, GPT-6.3 Astra / Claude / Gemini Persistent Mode burn simulator, and local USD circuit breaker for AI coding agents.",
+  "version": "1.0.0",
+  "publisher": "iix-lab",
+  "license": "MIT",
+  "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/iix-ai/agentcost-guard-vscode"
+  },
+  "homepage": "https://guard.ii-x.com",
+  "bugs": {
+    "url": "https://github.com/iix-ai/agentcost-guard-vscode/issues"
+  },
+  "keywords": [
+    "ai",
+    "cost",
+    "budget",
+    "claude",
+    "codex",
+    "gpt",
+    "secrets",
+    "security",
+    "firewall",
+    "mcp"
+  ],
+  "categories": [
+    "Linters",
+    "Other",
+    "Visualization"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "agentcostGuard.openSimulator",
+        "title": "AgentCost Guard: Open Overnight Burn Simulator & Budget Cap"
+      },
+      {
+        "command": "agentcostGuard.scanWorkspace",
+        "title": "AgentCost Guard: Scan Active File for API Secret Leaks"
+      },
+      {
+        "command": "agentcostGuard.activateLicense",
+        "title": "AgentCost Guard: Activate Pro / Team License Key (Creem)"
+      }
+    ],
+    "configuration": {
+      "title": "AgentCost Guard",
+      "properties": {
+        "agentcostGuard.dailyBudgetUsd": {
+          "type": "number",
+          "default": 25,
+          "description": "Hard daily USD budget cap displayed in the status bar and used by the local proxy launcher."
+        },
+        "agentcostGuard.enableSecretDiagnostics": {
+          "type": "boolean",
+          "default": true,
+          "description": "Highlight accidental API keys and production database URIs in real time (ignores localhost/127.0.0.1 test fixtures)."
+        },
+        "agentcostGuard.licenseKey": {
+          "type": "string",
+          "default": "",
+          "description": "Optional Creem Pro / Team license key (get yours at https://guard.ii-x.com/#pricing)."
+        }
+      }
+    }
+  }
+}
